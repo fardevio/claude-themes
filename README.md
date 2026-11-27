@@ -47,7 +47,13 @@ From a shell (use `tashkent` in place of `kvartal` for Tashkent):
 claude plugin install kvartal --marketplace fardevio/claude-themes
 ```
 
-In the desktop app, where `/plugin` doesn’t run: click + next to the prompt box, then Plugins, Add marketplace with `fardevio/claude-themes`, then Add plugin.
+In the desktop app, where `/plugin` doesn’t run, add the marketplace first:
+
+1. Open Settings, then Plugins, and click Add, then Add marketplace. (Clicking + next to the prompt box, then Plugins, gets you to the same place.)
+2. Enter `fardevio/claude-themes`.
+3. Find Kvartal or Tashkent in the list and add it.
+
+The plugin search only covers marketplaces you’ve already added, so searching for “kvartal” before step 2 finds nothing.
 
 After installing, start a new session in the desktop app, because the theme applies when a session starts.
 
