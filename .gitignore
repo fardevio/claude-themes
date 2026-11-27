@@ -1,0 +1,4 @@
+.DS_Store
+*.log
+plugins/*/.claude-plugin/types/
+plugins/*/.gstack/

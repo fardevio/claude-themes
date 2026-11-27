@@ -1,0 +1,10 @@
+{
+  "name": "tashkent",
+  "version": "0.2.0",
+  "description": "Tashkent behind the chat as an isometric voxel map: Hotel Uzbekistan, Chorsu Bazaar, the Kukeldash Madrasa, the TV Tower and more around the Ankhor canal, by day and by night.",
+  "author": {
+    "name": "fardevio"
+  },
+  "repository": "https://github.com/fardevio/claude-themes",
+  "license": "MIT"
+}

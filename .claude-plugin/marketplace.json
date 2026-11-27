@@ -1,0 +1,21 @@
+{
+  "name": "claude-themes",
+  "owner": {
+    "name": "fardevio"
+  },
+  "metadata": {
+    "description": "Themes for the Claude Code desktop app: Soviet and Central Asian cities behind the chat."
+  },
+  "plugins": [
+    {
+      "name": "kvartal",
+      "source": "./plugins/kvartal",
+      "description": "Pixel art: the chat hangs in the snowy yard of a Soviet residential block, by day and under sodium light at night."
+    },
+    {
+      "name": "tashkent",
+      "source": "./plugins/tashkent",
+      "description": "Voxel art: an isometric map of Tashkent with Hotel Uzbekistan, Chorsu Bazaar, the Kukeldash Madrasa and the TV Tower behind the chat, by day and by night."
+    }
+  ]
+}

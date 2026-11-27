@@ -1,0 +1,10 @@
+{
+  "name": "kvartal",
+  "version": "0.4.0",
+  "description": "Kvartal: the chat hangs in the snowy yard of a Soviet residential block, between a gray panel block and a white-brick tower, by day and under sodium light at night. Pixel art.",
+  "author": {
+    "name": "fardevio"
+  },
+  "repository": "https://github.com/fardevio/claude-themes",
+  "license": "MIT"
+}
