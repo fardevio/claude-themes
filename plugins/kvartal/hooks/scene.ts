@@ -208,7 +208,18 @@ function wires(side: 'l' | 'r'): string {
 // each glancing at its own moment, at least 5 seconds from any other's, so no two ever
 // turn together, and the uneven gaps hide the rhythm. The body is drawn once; only the
 // beak moves, from the front of the head to the back.
+//
+// The crows stop after about 15 minutes, like the snow, so the scene goes still. A running
+// animation makes the browser draw a new frame every refresh, even when nothing on screen
+// changes between steps, and that kept the GPU busy for as long as the app stayed open.
+// Each animation ends on a cycle boundary, where every crow is back in its resting pose.
 const CROW_CYCLE = 48
+
+/** How long the crows move after a session starts, in seconds, before they settle. */
+const CROWS_FOR = 900
+
+/** How many full cycles of `seconds` fit in the crows' time. */
+const loops = (seconds: number) => Math.max(1, Math.round(CROWS_FOR / seconds))
 
 /** Where in the cycle a glance starts, so it lasts the cycle's last 3 seconds. */
 const GLANCE_AT = (((CROW_CYCLE - 3) / CROW_CYCLE) * 100).toFixed(3)
@@ -295,16 +306,16 @@ function traveler(side: 'l' | 'r'): { markup: string; css: string } {
   const dy = b.y - a.y
   const lift = Math.min(a.y, b.y) - a.y - 12
   const css =
-    `.${n}a{animation:${n}a ${TRIP}s steps(1) -${startsAt}s infinite}` +
+    `.${n}a{animation:${n}a ${TRIP}s steps(1) -${startsAt}s ${loops(TRIP)}}` +
     `@keyframes ${n}a{0%{opacity:1}${pct(go)}%{opacity:0}${pct(TRIP - FLIGHT)}%{opacity:0}100%{opacity:1}}` +
-    `.${n}b{opacity:0;animation:${n}b ${TRIP}s steps(1) -${startsAt}s infinite}` +
+    `.${n}b{opacity:0;animation:${n}b ${TRIP}s steps(1) -${startsAt}s ${loops(TRIP)}}` +
     `@keyframes ${n}b{0%{opacity:0}${pct(go + FLIGHT)}%{opacity:1}${pct(TRIP - FLIGHT)}%{opacity:0}}` +
-    `.${n}m{animation:${n}m ${TRIP}s ease-in-out -${startsAt}s infinite}` +
+    `.${n}m{animation:${n}m ${TRIP}s ease-in-out -${startsAt}s ${loops(TRIP)}}` +
     `@keyframes ${n}m{0%,${pct(go)}%{transform:none}${pct(go + FLIGHT / 2)}%{transform:translate(${dx / 2}px,${lift}px)}` +
     `${pct(go + FLIGHT)}%,${pct(TRIP - FLIGHT)}%{transform:translate(${dx}px,${dy}px)}` +
     `${pct(TRIP - FLIGHT / 2)}%{transform:translate(${dx / 2}px,${lift}px)}100%{transform:none}}` +
-    `.${n}u{opacity:0;animation:${n}u ${TRIP}s steps(1) -${startsAt}s infinite}` +
-    `.${n}d{opacity:0;animation:${n}d ${TRIP}s steps(1) -${startsAt}s infinite}` +
+    `.${n}u{opacity:0;animation:${n}u ${TRIP}s steps(1) -${startsAt}s ${loops(TRIP)}}` +
+    `.${n}d{opacity:0;animation:${n}d ${TRIP}s steps(1) -${startsAt}s ${loops(TRIP)}}` +
     flapFrames(`${n}u`, 0, [go, TRIP - FLIGHT]) +
     flapFrames(`${n}d`, 1, [go, TRIP - FLIGHT])
   const markup =
@@ -704,9 +715,9 @@ const LAYOUT =
 
 const MOTION =
   SNOW_MOTION +
-  `.ca{animation:t-ca ${CROW_CYCLE}s steps(1) infinite}@keyframes t-ca{0%{opacity:1}${GLANCE_AT}%{opacity:0}}` +
-  `.cb{opacity:0;animation:t-cb ${CROW_CYCLE}s steps(1) infinite}@keyframes t-cb{0%{opacity:0}${GLANCE_AT}%{opacity:1}}` +
-  `.hp{animation:t-hp ${CROW_CYCLE}s steps(1) infinite}@keyframes t-hp{0%{transform:none}31%{transform:translateY(-2px)}32%{transform:none}}` +
+  `.ca{animation:t-ca ${CROW_CYCLE}s steps(1) ${loops(CROW_CYCLE)}}@keyframes t-ca{0%{opacity:1}${GLANCE_AT}%{opacity:0}}` +
+  `.cb{opacity:0;animation:t-cb ${CROW_CYCLE}s steps(1) ${loops(CROW_CYCLE)}}@keyframes t-cb{0%{opacity:0}${GLANCE_AT}%{opacity:1}}` +
+  `.hp{animation:t-hp ${CROW_CYCLE}s steps(1) ${loops(CROW_CYCLE)}}@keyframes t-hp{0%{transform:none}31%{transform:translateY(-2px)}32%{transform:none}}` +
   TRAVEL.l.css +
   TRAVEL.r.css +
   '@media (prefers-reduced-motion:reduce){*{animation:none!important}}'

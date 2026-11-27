@@ -15,7 +15,7 @@ The chat hangs in the yard of a Soviet residential block in the 1980s, between a
 
 ![Kvartal at night](screenshots/kvartal-night.png)
 
-Snow falls for about the first 4 minutes of a session, then the flakes stop where they are. The crows keep going: now and then one glances back, hops, or flies to another wire.
+Snow falls for about the first 4 minutes of a session, then the flakes stop where they are. For about the first 15 minutes the crows stay busy: now and then one glances back, hops, or flies to another wire. Then they settle too, and the yard sits still, so the theme stops costing GPU time.
 
 ## Tashkent
 
