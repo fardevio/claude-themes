@@ -2,3 +2,4 @@
 *.log
 plugins/*/.claude-plugin/types/
 plugins/*/.gstack/
+/tmp/
